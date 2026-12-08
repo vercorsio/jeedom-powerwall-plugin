@@ -85,6 +85,12 @@ Les données sont collectées toutes les 5 minutes ou toutes les 30 minutes, au 
  - pour une collecte toutes les 5 minutes : décocher `cron30` et cocher `cron5` ;
  - pour une collecte toutes les 30 minutes : décocher `cron5` et cocher `cron30`.
 
+## Coût de l'API Tesla {#cout-api}
+
+Tesla facture l'usage de son API au compte Tesla, pour toutes les applications et tous les plugins qui l'utilisent. L'état en direct du Powerwall et les informations du site sont **gratuits** : la collecte toutes les 5 minutes ne coûte rien. Les historiques et les réglages du Powerwall sont **payants**.
+
+Le plugin compte ses propres appels payants et affiche leur coût estimé du mois dans sa configuration. Quand ce coût atteint le **plafond mensuel** (1 € par défaut, 0 pour n'autoriser aucun appel payant), le plugin refuse ses appels payants jusqu'au mois suivant. Le plugin Tesla a son propre plafond : chacun ne voit que ses appels. Ce que Tesla facture vraiment se lit, et se limite, sur [developer.tesla.com](https://developer.tesla.com/dashboard).
+
 Ajouter un powerwall
 ==
 

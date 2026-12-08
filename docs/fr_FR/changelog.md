@@ -12,6 +12,8 @@ L'ancienne API utilisée par le plugin n'est plus ouverte aux applications tierc
 
 ### Améliorations
 
+ - **Coût de l'API Tesla** : le plugin compte ses appels payants (historiques, réglages du Powerwall) et les refuse au-delà d'un plafond mensuel réglable dans sa configuration (1 € par défaut). L'état en direct et les informations du site sont gratuits.
+ - **Droits vérifiés à la connexion** : si Tesla n'accorde pas les droits *Energy* (non cochés dans l'application ou sur la page d'autorisation), la connexion est refusée avec un message qui l'explique, au lieu de réussir sans pouvoir lire le Powerwall.
  - **Plugin autonome** : le plugin Powerwall n'a plus besoin du plugin Tesla et ne touche plus à sa configuration. Chacun se connecte et rafraîchit ses propres jetons ; la clé publique déjà publiée par le plugin Tesla est réutilisée telle quelle, jamais remplacée.
  - **Jeton d'accès** rafraîchi automatiquement quelques minutes avant son expiration.
  - **Sécurité** : les actions de la page de configuration sont réservées aux administrateurs.
