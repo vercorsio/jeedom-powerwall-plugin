@@ -15,6 +15,9 @@ L'ancienne API utilisée par le plugin n'est plus ouverte aux applications tierc
  - **Mode simulation**, dans la configuration du plugin : sans appeler Tesla, le plugin affiche les exemples de la documentation de Tesla (site « My Home »), pour découvrir le plugin sans Powerwall.
  - Le **mode image** (la maison animée) est le widget par défaut des nouveaux Powerwall.
  - Page de l'équipement : boutons **Lire** pour afficher la réponse brute de Tesla (état en direct, informations du site).
+ - **Widget animé** : il montre la réserve de secours sur la jauge de la batterie, les coupures du réseau et Storm Watch (activé ou alerte en cours). Il est aussi utilisé par l'application mobile.
+ - Nouvelles commandes **Island Status** (état d'îlotage du Powerwall) et **Storm Watch Active** (alerte orage en cours).
+ - **Situation simulée**, dans la configuration du plugin : en mode simulation, choix des flux renvoyés (exemple de Tesla, export solaire, nuit, coupure du réseau, Storm Watch) pour voir chaque état du widget.
 
 ### Améliorations
 
@@ -28,6 +31,7 @@ L'ancienne API utilisée par le plugin n'est plus ouverte aux applications tierc
 
  - **Page de l'équipement** : elle ne s'affichait plus (erreur PHP sur `getPowerwall`).
  - **Recherche des Powerwall** : elle ne plante plus quand on la relance, et ne propose plus de Powerwall fictif.
+ - **Widget animé** : les pourcentages des échanges sont calculés dans toutes les situations (certaines affichaient « not implemented » ou des valeurs fausses), sans division par zéro quand la maison ne consomme rien. Le widget se met à jour dès que les valeurs changent, avec ses animations (il ne changeait qu'au rechargement de la page), plusieurs widgets sur la même page ne mélangent plus leurs animations, et le widget est plus léger (image de la maison chargée à part).
 
 <a name="v0.0.1"></a>
 # 1.0.0 (2023-02-10)

@@ -89,6 +89,8 @@ Les données sont collectées toutes les 5 minutes ou toutes les 30 minutes, au 
 
 Pour découvrir le plugin sans Powerwall, cochez **Mode simulation** dans sa configuration : le plugin n'appelle plus Tesla et affiche les exemples de la documentation de Tesla. La recherche des Powerwall trouve alors le site « My Home », même sans connexion au compte Tesla. Décochez-le pour lire votre Powerwall.
 
+La liste **Situation simulée** choisit les flux d'énergie renvoyés : l'exemple de Tesla (le solaire et le réseau chargent la batterie), l'export du surplus solaire, la nuit sur batterie, une coupure du réseau ou une alerte Storm Watch en cours. Après un changement, cliquez sur le bouton de rafraîchissement du widget.
+
 ## Coût de l'API Tesla {#cout-api}
 
 Tesla facture l'usage de son API au compte Tesla, pour toutes les applications et tous les plugins qui l'utilisent. L'état en direct du Powerwall et les informations du site sont **gratuits** : la collecte toutes les 5 minutes ne coûte rien. Les historiques et les réglages du Powerwall sont **payants**.
@@ -130,7 +132,17 @@ En cliquant sur l'icone du Powerwall, on accède à son panneau de configuration
 
 Widget
 ==
-Le widget en mode image donne une idée très précise des différents flux d'electrons. Le sens de la pastille indique si la batterie se charge ou se décharge, si les panneaux solaires produises et si l'installation vend ou achète de l'éléctricité au réseau  
+Le widget en mode image donne une idée très précise des différents flux d'électrons. Le sens de la pastille indique si la batterie se charge ou se décharge, si les panneaux solaires produisent et si l'installation vend ou achète de l'électricité au réseau.
+
+Sous chaque élément, les pourcentages indiquent d'où vient son énergie ou où elle va, dans la couleur de l'autre élément (jaune pour le solaire, orange pour la maison, vert pour la batterie, bleu pour le réseau). Tesla ne donne que la puissance de chaque élément : le plugin en déduit les échanges dans l'ordre du Powerwall. Le solaire alimente d'abord la maison, puis la batterie, puis le réseau ; la batterie alimente la maison, puis le réseau ; le réseau alimente la maison, puis la batterie. Les échanges de moins de 10 W ne sont pas affichés.
+
+Le widget montre aussi :
+
+ - la **réserve de secours**, par un trait orange sur la jauge de la batterie ;
+ - une **coupure du réseau**, en rouge sous *GRID* ;
+ - **Storm Watch** en haut à gauche : en grisé quand la surveillance des orages est activée, allumé quand une alerte est en cours.
+
+Sur l'application mobile, le widget est le même que sur le dashboard.
 
 <img src="../images/prod-decharge-achat.gif" width="100%" style='border-radius:5px'/> 
 
