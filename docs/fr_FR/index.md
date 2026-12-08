@@ -143,6 +143,21 @@ Commandes
 
 <img src="../images/powerwall-plugin-commands.png" width="100%" style='border-radius:5px'/> 
 
+Pilotage du Powerwall {#pilotage}
+--
+
+Ces commandes action changent les réglages du Powerwall, comme dans l'application Tesla. Après chaque commande, le plugin relit les réglages du site et met à jour les commandes info correspondantes.
+
+| Commande action | Effet | Commande info |
+| --- | --- | --- |
+| `Régler la réserve` | réserve de secours, de 0 à 100 % | `Backup Reserve` |
+| `Changer de mode` | `Autoconsommation` ou `Optimisation tarifaire` | `Mode` |
+| `Storm Watch On` / `Off` | surveillance des orages | `Storm Watch` |
+| `Changer la règle d'export` | export vers le réseau : `Solaire et batterie`, `Solaire uniquement` ou `Aucune` | `Export Rule` |
+| `Charge réseau On` / `Off` | charge de la batterie depuis le réseau | `Grid Charging` |
+
+Ces commandes sont **payantes** : chacune compte dans le [coût de l'API Tesla](#cout-api) du plugin, et elles sont refusées quand le plafond mensuel est atteint. Elles demandent le droit *Commandes du produit Energy* de votre application Tesla. En [mode simulation](#simulation), elles ne changent que les réglages simulés.
+
 
 
 Enjoy !!
