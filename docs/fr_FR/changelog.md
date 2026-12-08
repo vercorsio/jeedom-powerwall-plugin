@@ -16,6 +16,10 @@ L'ancienne API utilisée par le plugin n'est plus ouverte aux applications tierc
  - **Jeton d'accès** rafraîchi automatiquement quelques minutes avant son expiration.
  - **Sécurité** : les actions de la page de configuration sont réservées aux administrateurs.
 
+### Correctifs
+
+ - **Page de l'équipement** : elle ne s'affichait plus (erreur PHP sur `getPowerwall`).
+
 <a name="v0.0.1"></a>
 # 1.0.0 (2023-02-10)
 
