@@ -1,3 +1,21 @@
+<a name="v2.0.0"></a>
+
+# 2.0.0 (en cours)
+
+L'ancienne API utilisée par le plugin n'est plus ouverte aux applications tierces : cette version passe à l'API officielle de Tesla (Fleet API). **Il faut reconnecter le plugin à votre compte Tesla** depuis sa page de configuration.
+
+### Nouveautés
+
+ - **Connexion par l'API officielle de Tesla (Fleet API)** : le plugin utilise une application que vous créez sur [developer.tesla.com](https://developer.tesla.com/fr_FR/dashboard), avec les champs d'application *Informations sur les produits Energy* et *Commandes des produits Energy*. La page de configuration vous guide pas à pas et vérifie la clé publique et l'enregistrement de votre application.
+ - **Même application que le plugin Tesla** : si le plugin Tesla est configuré sur votre Jeedom, le bouton **Reprendre les réglages du plugin Tesla** recopie son Client ID, son Client Secret, son domaine et sa région. Ajoutez alors dans votre application l'URI de redirection du plugin Powerwall et cochez les deux champs d'application *Energy*.
+ - **Connexion sans copier-coller** : en mode **automatique**, Tesla renvoie directement vers votre Jeedom (`https://<votre domaine>/plugins/powerwall/redirect/`), qui termine la connexion. Le mode **manuel** (page `jeedomteslaplugin.firebaseapp.com` et code à copier) reste disponible.
+
+### Améliorations
+
+ - **Plugin autonome** : le plugin Powerwall n'a plus besoin du plugin Tesla et ne touche plus à sa configuration. Chacun se connecte et rafraîchit ses propres jetons ; la clé publique déjà publiée par le plugin Tesla est réutilisée telle quelle, jamais remplacée.
+ - **Jeton d'accès** rafraîchi automatiquement quelques minutes avant son expiration.
+ - **Sécurité** : les actions de la page de configuration sont réservées aux administrateurs.
+
 <a name="v0.0.1"></a>
 # 1.0.0 (2023-02-10)
 
