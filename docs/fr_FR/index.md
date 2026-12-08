@@ -136,6 +136,8 @@ Le widget en mode image donne une idée très précise des différents flux d'é
 
 Sous chaque élément, les pourcentages indiquent d'où vient son énergie ou où elle va, dans la couleur de l'autre élément (jaune pour le solaire, orange pour la maison, vert pour la batterie, bleu pour le réseau). Tesla ne donne que la puissance de chaque élément : le plugin en déduit les échanges dans l'ordre du Powerwall. Le solaire alimente d'abord la maison, puis la batterie, puis le réseau ; la batterie alimente la maison, puis le réseau ; le réseau alimente la maison, puis la batterie. Les échanges de moins de 10 W ne sont pas affichés.
 
+*HOME* est toute la consommation de la maison, y compris la charge d'une voiture électrique branchée chez vous : Tesla ne donne pas la part de la voiture.
+
 Le widget montre aussi :
 
  - la **réserve de secours**, par un trait orange sur la jauge de la batterie ;
