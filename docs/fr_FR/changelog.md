@@ -12,6 +12,7 @@ L'ancienne API utilisée par le plugin n'est plus ouverte aux applications tierc
  - **Données du Powerwall par l'API officielle** : l'état en direct (charge, énergie restante, puissances de la maison, du solaire, du réseau et de la batterie, état du réseau) est lu toutes les 5 ou 30 minutes, et les réglages du site (mode, réserve de secours) à l'enregistrement de l'équipement puis une fois par jour. Ces lectures sont gratuites.
  - Nouvelle commande **Backup Reserve** : la réserve de secours du Powerwall, en %.
  - **Mode simulation**, dans la configuration du plugin : sans appeler Tesla, le plugin affiche les exemples de la documentation de Tesla (site « My Home »), pour découvrir le plugin sans Powerwall.
+ - Le **mode image** (la maison animée) est le widget par défaut des nouveaux Powerwall.
  - Page de l'équipement : boutons **Lire** pour afficher la réponse brute de Tesla (état en direct, informations du site).
 
 ### Améliorations
