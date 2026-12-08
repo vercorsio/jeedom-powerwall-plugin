@@ -4,32 +4,86 @@ Bienvenue sur la page de documentation du plugin Powerwall Tesla de Jeedom !
 
 Avec ce plugin l'utilisateur peut accéder à son Powerwall Tesla et intéragir avec les données remontées par l'API proposée par Tesla.
 
-Installation
-== 
-Après avoir téléchargé le plugin depuis le market, il faut l'activer en cliquant sur "Activer" :
+# Installation et connexion {#installation}
 
+> Tesla réserve désormais l'accès aux données de vos produits à son API officielle, la **Fleet API**. Comme pour le plugin Tesla, il faut utiliser vos propres clés : celles d'une "application" que vous créez sur le site développeur de Tesla.
 
-<img src="../images/powerwall-plugin-activation.png" width="100%" style='border-radius:5px'/> 
+La connexion se fait en deux étapes : avoir une application Fleet API qui donne accès aux produits Energy, puis connecter le plugin avec les clés de cette application. La page de configuration du plugin sur votre Jeedom vous guide et vous donne les informations propres à votre installation.
 
-----
+Après avoir téléchargé le plugin depuis le market, activez-le en cliquant sur "Activer" :
 
-Ensuite il faut indiquer les jetons d'authentification du compte Tesla pour accéder à la liste des Powerwalls qui y sont associés :
+<img src="../images/powerwall-plugin-activation.png" width="100%" style='border-radius:5px'/>
 
+## 1. Une application Fleet API {#application}
 
-<img src="../images/powerwall-plugin-connexion.png" width="100%" style='border-radius:5px'/> 
+### Vous utilisez déjà le plugin Tesla {#avec-plugin-tesla}
 
+Réutilisez l'application que vous avez créée pour le plugin Tesla : un seul compte développeur, une seule application, et le même domaine. Sur [developer.tesla.com](https://developer.tesla.com/fr_FR/dashboard), modifiez votre application :
 
-> Note
+ - dans **URI de redirection autorisé(s)**, ajoutez `https://<votre domaine>/plugins/powerwall/redirect/` (par exemple `https://monjeedom.freeboxos.fr/plugins/powerwall/redirect/`). L'URI `https://jeedomteslaplugin.firebaseapp.com/redirect/` déjà déclarée pour le plugin Tesla sert aussi au mode manuel du plugin Powerwall ;
+ - dans **API et champs d'application**, cochez en plus *Informations sur les produits Energy* et *Commandes des produits Energy*.
+
+> Tesla compare les URI caractère par caractère : n'oubliez pas le `/` final. Après une modification, Tesla peut mettre quelques minutes à la prendre en compte.
 >
-> Si le plugin Tesla est installé et connecté, le plugin Powerwall va réutiliser les mêmes tokens d'authentification
+> Ajouter des champs d'application ne déconnecte pas le plugin Tesla.
 
-Configuration
-== 
-Il n'y a pas de configuration dédiée. Les tokens peuvent être affichés ou raffraichis manuellement. Le widget les raffraichis automatiquement avant qu'ils n'expirent.
+### Vous n'utilisez pas le plugin Tesla {#sans-plugin-tesla}
 
-Les données collectées le sont toutes les 5 minutes ou toutes les 30 minutes.
- - pour une collecte toute les 5 minutes : décocher `cron30` et cocher `cron5`
- - pour une collecte toute les 30 minutes : décocher `cron5` et cocher `cron30`
+Créez une application en suivant [la documentation du plugin Tesla](https://vercorsio.github.io/jeedom-tesla-plugin/fr_FR/#creer-application), avec ces différences :
+
+ - **URI de redirection autorisé(s)** : `https://<votre domaine>/plugins/powerwall/redirect/` (mode automatique) et `https://jeedomteslaplugin.firebaseapp.com/redirect/` (mode manuel, en secours) ;
+ - **API et champs d'application** : cochez au moins *Informations de profil*, *Informations sur les produits Energy* et *Commandes des produits Energy*. Les champs des véhicules sont inutiles au plugin Powerwall (cochez-les si vous pensez utiliser un jour le plugin Tesla).
+
+> Ces données restent en **local** sur votre serveur Jeedom. En aucun cas elles ne sont transmises à des tiers.
+
+## 2. Connecter le plugin {#connecter-plugin}
+
+La page de configuration du plugin vous guide pas à pas.
+
+**Renseigner les clés.** Renseignez le `Client ID`, le `Client Secret`, l'`URL d'origine autorisé` (le domaine de votre Jeedom) et la `Région` de votre application. Si le plugin Tesla est configuré sur votre Jeedom, le bouton **Reprendre les réglages du plugin Tesla** les recopie pour vous : rien n'est modifié dans le plugin Tesla.
+
+> Ces trois données ne doivent en aucun cas être transmises à un tiers.
+
+**Vérifications.** En cliquant sur "SUIVANT", le plugin vérifie :
+
+ - la **clé publique** de votre domaine, que Tesla lit pour enregistrer votre application. Si le plugin Tesla en a déjà publié une, le plugin Powerwall la réutilise telle quelle : elle n'est jamais remplacée. Sinon, le plugin en crée une ;
+ - qu'elle est **accessible depuis le réseau** ;
+ - les **champs d'application** de votre application : les champs *Energy* doivent être présents ;
+ - l'**enregistrement** de votre application auprès de Tesla.
+
+**Choisir le mode de récupération du code.** Le menu **Récupération du code** propose deux modes, et affiche l'URI de redirection à déclarer chez Tesla pour le mode choisi :
+
+ - **Automatique** : Tesla renvoie vers votre Jeedom, qui récupère le code d'authentification et termine la connexion. Il n'y a rien à copier ;
+ - **Manuelle** : une page dédiée affiche le code, que vous copiez dans le plugin.
+
+> Le mode automatique nécessite que votre Jeedom soit joignable depuis votre navigateur à l'adresse `https://<votre domaine>/plugins/powerwall/redirect/`. Si votre reverse proxy n'expose que `/.well-known/`, ou si le domaine déclaré n'est pas celui de votre Jeedom, utilisez le mode manuel.
+
+**Autoriser le plugin.** Le bouton **Connecter mon compte Tesla** (mode automatique) ou **Récupération du code** (mode manuel) vous amène sur le site auth.tesla.com, où vous vous identifiez sur votre compte Tesla. Accordez l'accès à vos informations de profil et à vos produits Energy.
+
+ - **En mode automatique**, Tesla renvoie vers votre Jeedom, qui affiche "Connexion réussie". Fermez cet onglet : la page de configuration du plugin se met à jour toute seule.
+ - **En mode manuel**, copiez le code affiché (il est à usage unique), collez-le dans le champ `Code` puis cliquez sur "Connecter mon compte Tesla".
+
+Le plugin obtient alors deux jetons :
+
+ - le **jeton d'accès**, utilisé dans les échanges avec les serveurs Tesla. Il est valide 8 heures ;
+ - le **jeton de rafraîchissement**, qui permet au plugin de remplacer automatiquement le jeton d'accès quelques minutes avant qu'il expire.
+
+> **Notes**
+>
+>  - Le plugin Powerwall **ne nécessite pas** les identifiants de votre compte Tesla. Ne les transmettez à personne.
+>  - Le plugin Powerwall et le plugin Tesla se connectent chacun de leur côté : chacun garde et rafraîchit ses propres jetons. Le plugin Powerwall fonctionne aussi sans le plugin Tesla.
+>  - Votre application apparaît dans la liste des **Applications tierces** de votre compte Tesla. La supprimer retire l'accès au plugin Powerwall, et au plugin Tesla s'il utilise la même application.
+
+## Déconnexion
+
+Une fois connecté, le plugin affiche un bouton de déconnexion. Il efface les jetons du plugin Powerwall, qui n'est alors plus fonctionnel. Le plugin Tesla, s'il est installé, reste connecté. Pour vous reconnecter, il faudra à nouveau [connecter le plugin](#connecter-plugin).
+
+# Configuration
+
+Les données sont collectées toutes les 5 minutes ou toutes les 30 minutes, au choix, dans la configuration du plugin :
+
+ - pour une collecte toutes les 5 minutes : décocher `cron30` et cocher `cron5` ;
+ - pour une collecte toutes les 30 minutes : décocher `cron5` et cocher `cron30`.
 
 Ajouter un powerwall
 ==
