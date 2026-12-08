@@ -85,6 +85,10 @@ Les données sont collectées toutes les 5 minutes ou toutes les 30 minutes, au 
  - pour une collecte toutes les 5 minutes : décocher `cron30` et cocher `cron5` ;
  - pour une collecte toutes les 30 minutes : décocher `cron5` et cocher `cron30`.
 
+## Mode simulation {#simulation}
+
+Pour découvrir le plugin sans Powerwall, cochez **Mode simulation** dans sa configuration : le plugin n'appelle plus Tesla et affiche les exemples de la documentation de Tesla. La recherche des Powerwall trouve alors le site « My Home », même sans connexion au compte Tesla. Décochez-le pour lire votre Powerwall.
+
 ## Coût de l'API Tesla {#cout-api}
 
 Tesla facture l'usage de son API au compte Tesla, pour toutes les applications et tous les plugins qui l'utilisent. L'état en direct du Powerwall et les informations du site sont **gratuits** : la collecte toutes les 5 minutes ne coûte rien. Les historiques et les réglages du Powerwall sont **payants**.

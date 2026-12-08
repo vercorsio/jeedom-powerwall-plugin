@@ -9,6 +9,10 @@ L'ancienne API utilisée par le plugin n'est plus ouverte aux applications tierc
  - **Connexion par l'API officielle de Tesla (Fleet API)** : le plugin utilise une application que vous créez sur [developer.tesla.com](https://developer.tesla.com/fr_FR/dashboard), avec les champs d'application *Informations sur les produits Energy* et *Commandes des produits Energy*. La page de configuration vous guide pas à pas et vérifie la clé publique et l'enregistrement de votre application.
  - **Même application que le plugin Tesla** : si le plugin Tesla est configuré sur votre Jeedom, le bouton **Reprendre les réglages du plugin Tesla** recopie son Client ID, son Client Secret, son domaine et sa région. Ajoutez alors dans votre application l'URI de redirection du plugin Powerwall et cochez les deux champs d'application *Energy*.
  - **Connexion sans copier-coller** : en mode **automatique**, Tesla renvoie directement vers votre Jeedom (`https://<votre domaine>/plugins/powerwall/redirect/`), qui termine la connexion. Le mode **manuel** (page `jeedomteslaplugin.firebaseapp.com` et code à copier) reste disponible.
+ - **Données du Powerwall par l'API officielle** : l'état en direct (charge, énergie restante, puissances de la maison, du solaire, du réseau et de la batterie, état du réseau) est lu toutes les 5 ou 30 minutes, et les réglages du site (mode, réserve de secours) à l'enregistrement de l'équipement puis une fois par jour. Ces lectures sont gratuites.
+ - Nouvelle commande **Backup Reserve** : la réserve de secours du Powerwall, en %.
+ - **Mode simulation**, dans la configuration du plugin : sans appeler Tesla, le plugin affiche les exemples de la documentation de Tesla (site « My Home »), pour découvrir le plugin sans Powerwall.
+ - Page de l'équipement : boutons **Lire** pour afficher la réponse brute de Tesla (état en direct, informations du site).
 
 ### Améliorations
 
@@ -21,6 +25,7 @@ L'ancienne API utilisée par le plugin n'est plus ouverte aux applications tierc
 ### Correctifs
 
  - **Page de l'équipement** : elle ne s'affichait plus (erreur PHP sur `getPowerwall`).
+ - **Recherche des Powerwall** : elle ne plante plus quand on la relance, et ne propose plus de Powerwall fictif.
 
 <a name="v0.0.1"></a>
 # 1.0.0 (2023-02-10)
