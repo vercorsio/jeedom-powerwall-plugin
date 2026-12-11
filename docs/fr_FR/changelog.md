@@ -1,6 +1,6 @@
 <a name="v2.0.0"></a>
 
-# 2.0.0 (en cours)
+# 2.0.0 (2026-12-11)
 
 L'ancienne API utilisée par le plugin n'est plus ouverte aux applications tierces : cette version passe à l'API officielle de Tesla (Fleet API). **Il faut reconnecter le plugin à votre compte Tesla** depuis sa page de configuration.
 
